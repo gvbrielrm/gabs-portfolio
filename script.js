@@ -37,45 +37,8 @@ if (reduceMotion) {
   revealEls.forEach(el => observer.observe(el));
 }
 
-// ---- Floating dashboard card: types out a few simulated log lines ----
-// EDIT: change these lines to whatever you want the card to "say"
-const logLines = [
-  { text: '[OK] baseline established', cls: 'ok' },
-  { text: '[WARN] login flagged for review', cls: 'warn' },
-  { text: '[OK] alert triaged', cls: 'ok' },
-];
 
-const terminalEl = document.getElementById('terminal-lines');
 
-function typeLine(lineIndex) {
-  if (!terminalEl) return;
-  if (lineIndex >= logLines.length) {
-    setTimeout(() => {
-      terminalEl.innerHTML = '';
-      typeLine(0);
-    }, 2200);
-    return;
-  }
-  const { text, cls } = logLines[lineIndex];
-  const div = document.createElement('div');
-  terminalEl.appendChild(div);
-
-  let i = 0;
-  const speed = reduceMotion ? 0 : 22;
-
-  function typeChar() {
-    if (i <= text.length) {
-      const shown = text.slice(0, i);
-      div.innerHTML = `<span class="${cls}">${shown}</span>`;
-      i++;
-      if (speed > 0) setTimeout(typeChar, speed);
-    } else {
-      setTimeout(() => typeLine(lineIndex + 1), reduceMotion ? 0 : 500);
-    }
-  }
-  typeChar();
-}
-typeLine(0);
 
 // ---- Faint animated network backdrop ----
 const canvas = document.getElementById('net');

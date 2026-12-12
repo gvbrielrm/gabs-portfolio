@@ -240,59 +240,6 @@ h1, h2, h3 { font-family: var(--font-head); }
   opacity: 0.7;
 }
 
-.float-card {
-  position: absolute;
-  bottom: -6%;
-  right: -4%;
-  width: 250px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 30px 70px -30px rgba(0,0,0,0.7);
-  animation: float 6s ease-in-out infinite;
-  animation-delay: 0.6s;
-}
-
-.float-card-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  background: #0a100d;
-}
-.t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
-.float-card-title {
-  margin-left: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-dim);
-}
-
-.float-card-body { padding: 16px; }
-.fc-shield { color: var(--green); width: 30px; height: 30px; margin-bottom: 10px; }
-.fc-shield svg { width: 100%; height: 100%; }
-.fc-title {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-.fc-lines {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-dim);
-  min-height: 44px;
-  line-height: 1.7;
-}
-.fc-lines .ok { color: var(--green); }
-.fc-lines .warn { color: var(--alert); }
-
-.fc-dots { display: flex; gap: 6px; margin-top: 12px; }
-.fc-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
-.fc-dots span.on { background: var(--green); }
 
 /* ==========================================================
    MAIN CONTENT SECTIONS
@@ -413,14 +360,403 @@ footer { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
   main { padding: 60px 20px 60px; }
 }
 
-@media (max-width: 500px) {
-  .float-card { position: static; margin-top: 20px; width: 100%; }
-  .avatar-frame { width: 200px; height: 200px; }
-  .badge, .connector { display: none; }
+/* ==========================================================
+   LAYOUT FIXES — DESKTOP, TABLET AND ANDROID
+========================================================== */
+
+/* Prevent unwanted horizontal overflow */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .badge, .float-card, .hero-eyebrow .dot { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+.page {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+
+/* Keep navigation properly aligned */
+.topnav {
+  position: relative;
+  justify-content: space-between;
+}
+
+/* Desktop hero layout */
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+  padding: 65px 0 75px;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-visual {
+  min-width: 0;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Correct anime image sizing */
+.avatar-frame {
+  width: 290px;
+  height: 290px;
+  flex-shrink: 0;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Main sections should have comfortable width */
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 85px 24px 60px;
+}
+
+/* Keep section text readable */
+p.lead {
+  max-width: 70ch;
+  line-height: 1.9;
+  text-align: left;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 900px) {
+
+  .page {
+    padding: 12px 16px 0;
+  }
+
+  .hero-frame {
+    padding: 20px 24px 0;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 45px 0 50px;
+    gap: 25px;
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+    margin: 0 auto;
+    font-size: clamp(32px, 5vw, 42px);
+  }
+
+  .hero-copy p {
+    margin: 20px auto 0;
+  }
+
+  .hero-eyebrow {
+    justify-content: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    min-height: 290px;
+    margin-top: 10px;
+  }
+
+  .avatar-frame {
+    width: 250px;
+    height: 250px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links.open {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    padding: 20px 24px;
+    gap: 16px;
+    z-index: 30;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  main {
+    max-width: 760px;
+    padding: 65px 24px 50px;
+  }
+}
+
+/* ==========================================================
+   ANDROID / SMALL MOBILE SCREENS
+========================================================== */
+
+@media (max-width: 600px) {
+
+  .page {
+    padding: 8px 10px 0;
+  }
+
+  .hero-frame {
+    padding: 18px 18px 0;
+    border-radius: 18px;
+  }
+
+  .topnav {
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-cta {
+    margin-left: auto;
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .hero-content {
+    padding: 42px 0 45px;
+    gap: 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(29px, 8vw, 36px);
+    line-height: 1.2;
+    max-width: 100%;
+  }
+
+  .hero-copy p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    margin-bottom: 15px;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+
+  .hero-visual {
+    min-height: 230px;
+    margin: 0;
+  }
+
+  .avatar-frame {
+    width: 210px;
+    height: 210px;
+  }
+
+  .badge,
+  .connector {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    padding: 55px 12px 40px;
+  }
+
+  section {
+    margin-bottom: 65px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p.lead {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  .case-head h3 {
+    font-size: 15px;
+  }
+
+  .case p {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .contact-list li {
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-list li a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-bottom: 20px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+
+  .hero-frame {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .hero-copy h1 {
+    font-size: 28px;
+  }
+
+  .avatar-frame {
+    width: 180px;
+    height: 180px;
+  }
+
+  .nav-cta {
+    padding: 7px 10px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 11px 14px;
+  }
+
+}
+
+/* =========================================
+   LAYOUT FIX - DESKTOP AND MOBILE
+========================================= */
+
+/* Restore the main website width */
+.page {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+}
+
+/* Keep hero content in two columns on desktop */
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px;
+}
+
+/* Keep the main sections centered */
+main {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+/* Tablet and Android */
+@media (max-width: 768px) {
+    .page {
+        padding: 10px;
+    }
+
+    .hero-frame {
+        padding: 18px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        padding: 35px 0;
+    }
+
+    .hero-visual {
+        min-height: 240px;
+    }
+
+    main {
+        max-width: 100%;
+        padding: 45px 12px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .badge,
+    .connector {
+        display: none;
+    }
+}
+
+/* Small Android screens */
+@media (max-width: 500px) {
+    .hero-copy h1 {
+        font-size: 30px;
+    }
+
+    .avatar-frame {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+}
+
+/* TEMPORARY FIX: REMOVE FLOATING SECURITY CARD */
+.float-card,
+.float-card * {
+    display: none !important;
 }
